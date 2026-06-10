@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ──────────────────────────────────────────────── */
+:root {
+  /* dark mode defaults */
+  --bg-base:              #0a0a0a;
+  --bg-elevated:          #111111;
+  --text-primary:         #ffffff;
+  --text-secondary:       rgba(255,255,255,0.55);
+  --text-muted:           rgba(255,255,255,0.4);
+  --text-faint:           rgba(255,255,255,0.35);
+  --text-ghost:           rgba(255,255,255,0.25);
+  --border:               rgba(255,255,255,0.1);
+  --border-subtle:        rgba(255,255,255,0.06);
+  --border-medium:        rgba(255,255,255,0.2);
+  --border-hover:         rgba(255,255,255,0.18);
+  --border-strong:        rgba(255,255,255,0.4);
+  --nav-bg:               #0a0a0a;
+  --nav-text:             rgba(255,255,255,0.9);
+  --nav-border:           rgba(255,255,255,0.06);
+  --trust-bg:             #111111;
+  --tile-bg:              #111111;
+  --tile-bg-hover:        #161616;
+  --tile-bg-selected:     #1a1a1a;
+  --tile-border:          #2a2a2a;
+  --tile-border-hover:    #555555;
+  --tile-border-active:   #ffffff;
+  --tile-text:            #ffffff;
+  --tile-subtext:         #666666;
+  --progress-track:       #2a2a2a;
+  --selection-card-bg:    #111111;
+  --input-border:         rgba(255,255,255,0.2);
+  --input-border-focus:   #ffffff;
+  --input-text:           #ffffff;
+  --input-placeholder:    rgba(255,255,255,0.35);
+  --countdown-cell-bg:    rgba(255,255,255,0.06);
+  --countdown-cell-border:rgba(255,255,255,0.12);
+  --countdown-sep:        rgba(255,255,255,0.25);
+  --cta-primary-bg:       #ffffff;
+  --cta-primary-text:     #0a0a0a;
+  --surface-overlay:      rgba(255,255,255,0.04);
+}
+
+.light {
+  --bg-base:              #f4f1ec;
+  --bg-elevated:          #ffffff;
+  --text-primary:         #0a0a0a;
+  --text-secondary:       rgba(0,0,0,0.6);
+  --text-muted:           rgba(0,0,0,0.45);
+  --text-faint:           rgba(0,0,0,0.38);
+  --text-ghost:           rgba(0,0,0,0.22);
+  --border:               rgba(0,0,0,0.1);
+  --border-subtle:        rgba(0,0,0,0.06);
+  --border-medium:        rgba(0,0,0,0.18);
+  --border-hover:         rgba(0,0,0,0.18);
+  --border-strong:        rgba(0,0,0,0.45);
+  --nav-bg:               #ffffff;
+  --nav-text:             rgba(0,0,0,0.9);
+  --nav-border:           rgba(0,0,0,0.07);
+  --trust-bg:             #ffffff;
+  --tile-bg:              #f9f7f4;
+  --tile-bg-hover:        #f0ece5;
+  --tile-bg-selected:     #e8e3db;
+  --tile-border:          #d8d3ca;
+  --tile-border-hover:    #9e9890;
+  --tile-border-active:   #0a0a0a;
+  --tile-text:            #0a0a0a;
+  --tile-subtext:         #888077;
+  --progress-track:       #d8d3ca;
+  --selection-card-bg:    #f4f1ec;
+  --input-border:         rgba(0,0,0,0.2);
+  --input-border-focus:   #0a0a0a;
+  --input-text:           #0a0a0a;
+  --input-placeholder:    rgba(0,0,0,0.35);
+  --countdown-cell-bg:    rgba(0,0,0,0.04);
+  --countdown-cell-border:rgba(0,0,0,0.1);
+  --countdown-sep:        rgba(0,0,0,0.22);
+  --cta-primary-bg:       #0a0a0a;
+  --cta-primary-text:     #ffffff;
+  --surface-overlay:      rgba(0,0,0,0.03);
+}
+
+/* ─── Global transitions for theme switch ───────────────────────── */
+html {
+  background-color: var(--bg-base);
+}
+
+/* ─── Input / textarea placeholder ─────────────────────────────── */
+input::placeholder,
+textarea::placeholder {
+  color: var(--input-placeholder) !important;
+}
+
+/* ─── Theme-aware button helpers ────────────────────────────────── */
+.skld-btn-featured {
+  background: var(--cta-primary-bg) !important;
+  color: var(--cta-primary-text) !important;
+  border: none !important;
+  transition: opacity 0.2s ease !important;
+}
+.skld-btn-featured:hover { opacity: 0.85; }
+
+.skld-btn-ghost {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-medium) !important;
+  transition: background 0.25s ease !important;
+}
+.skld-btn-ghost:hover { background: var(--surface-overlay) !important; }
+
+/* ─── Tile component ────────────────────────────────────────────── */
+.skld-tile {
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  color: var(--tile-text);
+  transition: border-color 0.15s, background 0.15s;
+}
+.skld-tile:hover {
+  background: var(--tile-bg-hover);
+  border-color: var(--tile-border-hover);
+}
+.skld-tile.selected {
+  background: var(--tile-bg-selected);
+  border-color: var(--tile-border-active);
+}
+
+/* ─── Scroll indicator ──────────────────────────────────────────── */
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+.scroll-line {
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+
+/* ─── Responsive overrides ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .path-section {
+    padding: 80px 20px !important;
+  }
+  .path-cards {
+    grid-template-columns: 1fr !important;
+  }
+  .path-card {
+    width: 100% !important;
+  }
+  .hero-content {
+    left: 0 !important;
+    top: auto !important;
+    bottom: 15% !important;
+    transform: none !important;
+    padding: 0 24px !important;
+  }
+  .hero-content h1 {
+    font-size: 42px !important;
+  }
+  .hero-stats {
+    display: none !important;
+  }
+  .hero-buttons {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .hero-buttons button {
+    width: 100% !important;
+  }
+}
